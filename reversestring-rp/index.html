@@ -3,15 +3,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reverse String</title>
+    <style>
+        .hidden { display: none; }
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        input { margin-right: 10px; }
+    </style>
 </head>
 <body>
-    <h1>Reverse String</h1>
+    <main>
+        <h1>Reverse String</h1>
 
-    <input type="text" id="inputText" placeholder="Ingresa una palabra" />
-    <button id="reverseBtn" style="display:none;">Invertir</button>
+        <label for="inputText">Ingresa una palabra:</label>
+        <input 
+            type="text" 
+            id="inputText" 
+            placeholder="Ej: arroz" 
+            aria-label="Campo para ingresar texto"
+        />
 
-    <p>Resultado: <span id="result"></span></p>
+        <button id="reverseBtn" class="hidden">Invertir</button>
 
-    <script src="script.js"></script>
+        <p>Resultado: <span id="result">—</span></p>
+    </main>
+
+    <script src="script.js" defer></script>
 </body>
 </html>

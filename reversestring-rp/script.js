@@ -1,29 +1,72 @@
-const inputElement = document.getElementById('inputText');
-const resultElement = document.getElementById('result');
-const buttonElement = document.getElementById('reverseBtn');
+(() => {
+    'use strict';
 
-function reverseString(str) {
-    return str.split('').reverse().join('');
-}
+    /**
+     * Configuración
+     */
+    const CONFIG = {
+        MIN_LENGTH: 3
+    };
 
-function handleInput() {
-    const value = inputElement.value;
+    /**
+     * Referencias al DOM
+     */
+    const DOM = {
+        input: document.getElementById('inputText'),
+        result: document.getElementById('result'),
+        button: document.getElementById('reverseBtn')
+    };
 
-    // Mostrar/ocultar botón si hay más de 3 letras
-    if (value.length > 3) {
-        buttonElement.style.display = 'inline-block';
-    } else {
-        buttonElement.style.display = 'none';
+    /**
+     * Invierte un string de forma segura (soporte Unicode)
+     * @param {string} str
+     * @returns {string}
+     */
+    function reverseString(str) {
+        if (typeof str !== 'string') return '';
+        return Array.from(str).reverse().join('');
     }
 
-    // Actualización en tiempo real
-    resultElement.textContent = reverseString(value);
-}
+    /**
+     * Actualiza visibilidad del botón
+     * @param {string} value
+     */
+    function updateButtonVisibility(value) {
+        if (value.length > CONFIG.MIN_LENGTH) {
+            DOM.button.classList.remove('hidden');
+        } else {
+            DOM.button.classList.add('hidden');
+        }
+    }
 
-// Evento en tiempo real
-inputElement.addEventListener('input', handleInput);
+    /**
+     * Actualiza resultado en pantalla
+     * @param {string} value
+     */
+    function updateResult(value) {
+        DOM.result.textContent = value ? reverseString(value) : '—';
+    }
 
-// Botón opcional (mantiene funcionalidad si se usa)
-buttonElement.addEventListener('click', () => {
-    resultElement.textContent = reverseString(inputElement.value);
-});
+    /**
+     * Handler principal de input
+     */
+    function handleInput() {
+        const value = DOM.input.value;
+        updateButtonVisibility(value);
+        updateResult(value);
+    }
+
+    /**
+     * Inicialización
+     */
+    function init() {
+        DOM.input.addEventListener('input', handleInput);
+
+        // Botón opcional (fallback / accesibilidad)
+        DOM.button.addEventListener('click', () => {
+            updateResult(DOM.input.value);
+        });
+    }
+
+    init();
+})();
